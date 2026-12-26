@@ -10,9 +10,26 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pingakshgaur/Virpn/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20Release%20v0.4.0-D71921?style=flat-square" alt="Download Latest Release v0.4.0" /></a>
-  <img src="https://img.shields.io/badge/Windows-v0.4.0-111113?style=flat-square" alt="Windows v0.4.0" />
-  <img src="https://img.shields.io/badge/Android-v0.4.0%20(API%2029--35)-111113?style=flat-square" alt="Android v0.4.0" />
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-Setup-0.4.0.exe">
+    <img src="https://img.shields.io/badge/DOWNLOAD-WINDOWS%20(.EXE)-000000?style=for-the-badge&labelColor=555555&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D" alt="Download Windows Installer (.exe)" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-v0.4.0-Fresh.apk">
+    <img src="https://img.shields.io/badge/DOWNLOAD-ANDROID%20(.APK)-000000?style=for-the-badge&labelColor=555555&logo=android&logoColor=white" alt="Download Android APK (Fresh v4)" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-v0.4.0-Update.apk">
+    <img src="https://img.shields.io/badge/UPDATE-ANDROID%20(.APK)-D71921?style=for-the-badge&labelColor=555555&logo=android&logoColor=white" alt="Update Android APK (In-Place over v0.2/v0.3)" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-Portable-win64.zip">
+    <img src="https://img.shields.io/badge/PORTABLE-WINDOWS%20(.ZIP)-111113?style=for-the-badge&labelColor=555555&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D" alt="Download Windows Portable (.zip)" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Release-v0.4.0-111113?style=flat-square" alt="Release v0.4.0" />
+  <img src="https://img.shields.io/badge/Android-API%2029--35-111113?style=flat-square" alt="Android API 29-35" />
   <img src="https://img.shields.io/badge/Protocol-Virpn%20Link%20v1-111113?style=flat-square" alt="Virpn Link v1" />
   <img src="https://img.shields.io/badge/Cost-%240%20Open%20Source-0D7A50?style=flat-square" alt="$0 Open Source" />
 </p>

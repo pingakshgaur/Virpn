@@ -1,0 +1,51 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / TypeScript Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+npm-debug.log*
+
+# Local Binaries, Build Outputs & Runtime State (distributed via GitHub Releases)
+engines/
+runtime/
+release/
+build/
+*.spec
+*.exe
+*.zip
+*.apk
+*.aab
+*.idsig
+
+# Android / Gradle Local Caches & Private Signing Keystores
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/app/libs/*.aar
+mobile/keystore/
+mobile/local.properties
+*.jks
+*.keystore
+
+# Secrets, Logs & OS/IDE Metadata
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.iml

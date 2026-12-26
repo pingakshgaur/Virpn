@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Virpn</title>
+  <script>
+    (function () {
+      try {
+        var t = (window.VirpnNative && window.VirpnNative.getSavedTheme)
+          ? window.VirpnNative.getSavedTheme()
+          : localStorage.getItem("virpn-mobile-theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Doto";
+      src: url("./fonts/doto-800.woff2") format("woff2");
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("./fonts/space-grotesk-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("./fonts/space-grotesk-600.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("./fonts/space-grotesk-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("./fonts/jetbrains-mono-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("./fonts/jetbrains-mono-600.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --inset-top: 0px;
+      --inset-bottom: 0px;
+      --inset-left: 0px;
+      --inset-right: 0px;
+      --bg: #f4f4f1;
+      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23111113' fill-opacity='0.11'/%3E%3C/svg%3E");
+      --surface: #ffffff;
+      --subtle: #ecece8;
+      --hover: #e3e3de;
+      --border: #d4d4ce;
+      --border-ui: #b8b8b0;
+      --border-strong: #111113;
+      --ink: #111113;
+      --ink-2: #47474e;
+      --muted: #595962;
+      --ok: #0a6e47;
+      --ok-soft: rgba(10, 110, 71, 0.11);
+      --accent: #c8141c;
+      --accent-soft: rgba(200, 20, 28, 0.1);
+      --inv-bg: #111113;
+      --inv-ink: #f4f4f1;
+      --track-off: #e0e0da;
+      --knob-off-bg: #ffffff;
+      --knob-off-ink: #111113;
+      --knob-on-bg: #ffffff;
+      --knob-on-ink: #0a6e47;
+      --card-shadow: 0 1px 2px rgba(17, 17, 19, 0.05), 0 8px 22px rgba(17, 17, 19, 0.03);
+      --r-lg: 20px;
+      --r-md: 12px;
+      --r-pill: 999px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090a;
+      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23f4f4f1' fill-opacity='0.11'/%3E%3C/svg%3E");
+      --surface: #121214;
+      --subtle: #1a1a1e;
+      --hover: #24242a;
+      --border: #32323a;
+      --border-ui: #464652;
+      --border-strong: #f4f4f1;
+      --ink: #f4f4f1;
+      --ink-2: #b8b8c2;
+      --muted: #93939e;
+      --ok: #2dd496;
+      --ok-soft: rgba(45, 212, 150, 0.14);
+      --accent: #ff545c;
+      --accent-soft: rgba(255, 84, 92, 0.15);
+      --inv-bg: #f4f4f1;
+      --inv-ink: #09090a;
+      --track-off: #232329;
+      --knob-off-bg: #f4f4f1;
+      --knob-off-ink: #09090a;
+      --knob-on-bg: #09090a;
+      --knob-on-ink: #2dd496;
+      --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :focus-visible {
+      outline: 2px solid var(--border-strong);
+      outline-offset: 2px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: var(--bg-pattern);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-top: calc(14px + var(--inset-top));
+      padding-bottom: calc(108px + var(--inset-bottom));
+      padding-left: calc(16px + var(--inset-left));
+      padding-right: calc(16px + var(--inset-right));
+      transition: background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1), color 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Native View Transitions radial theme wipe */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 9999; }
+
+    /* Synchronized fallback transition for older Android WebViews */
+    html.theme-transitioning,
+    html.theme-transitioning *,
+    html.theme-transitioning *::before,
+    html.theme-transitioning *::after {
+      transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+      transition-duration: 0.34s !important;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @keyframes theme-icon-pop {
+      from { opacity: 0; transform: rotate(-75deg) scale(0.55); }
+      to { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+    .theme-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: theme-icon-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    button, input { font-family: inherit; }
+
+    .dot-font {
+      font-family: "Doto", "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Keyframes */
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.22; } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes morph-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.7); opacity: 0.7; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .spin { animation: spin 0.85s linear infinite; }
+    .morph-in { animation: morph-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .led {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 2px solid var(--muted); background: transparent; flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .led.sm { width: 8px; height: 8px; border-width: 1.5px; }
+    .led.on { border-color: var(--ok); background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+    .led.beacon { border-color: var(--accent); background: var(--accent); }
+    .led.linking { border-color: var(--ink); background: var(--ink); animation: pulse 0.9s infinite; }
+
+    .brand-name { font-size: 1.4rem; line-height: 1; }
+
+    .top-right { display: flex; align-items: center; gap: 8px; }
+
+    .ver-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-ui);
+      background: var(--surface);
+      color: var(--ink-2);
+    }
+
+    .icon-btn {
+      width: 48px; height: 48px; border-radius: var(--r-pill);
+      border: 1px solid var(--border-ui); background: var(--surface); color: var(--ink);
+      display: grid; place-items: center; cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); background: var(--hover); }
+
+    /* Tiles */
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.2s ease;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .tile.live { border-color: var(--border-strong); }
+
+    .tile-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+    }
+
+    /* Pinned Hero Control Tile */
+    .hero-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .hero-copy { min-width: 0; flex: 1; }
+    .state-title {
+      margin: 0; font-size: clamp(1.55rem, 6.4vw, 2.05rem); line-height: 1.04;
+      text-transform: uppercase;
+    }
+    .state-sub {
+      margin: 7px 0 0; font-size: 0.78rem; color: var(--ink-2); line-height: 1.4;
+    }
+
+    /* Mechanical Rocker Switch (exact integer geometry: 132x68, 2px border, 5px pad, 54px knob -> 64px travel) */
+    .rocker {
+      position: relative; flex-shrink: 0;
+      width: 132px; height: 68px; border-radius: var(--r-pill);
+      border: 2px solid var(--border-ui); background: var(--track-off); padding: 5px;
+      display: flex; align-items: center; cursor: pointer;
+      transition: background-color 0.24s cubic-bezier(.22,1,.36,1), border-color 0.2s ease, transform 0.1s ease;
+    }
+    .rocker:active:not(:disabled) { transform: scale(0.96); }
+    .rocker.on { background: var(--inv-bg); border-color: var(--inv-bg); }
+    .rocker:disabled { opacity: 0.6; cursor: wait; }
+
+    .rocker-lbl {
+      position: absolute; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+      user-select: none; transition: opacity 0.2s ease;
+    }
+    .rocker-lbl.l { left: 16px; color: var(--inv-ink); opacity: 0; }
+    .rocker-lbl.r { right: 15px; color: var(--muted); opacity: 1; }
+    .rocker.on .rocker-lbl.l { opacity: 1; }
+    .rocker.on .rocker-lbl.r { opacity: 0; }
+
+    .knob {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--knob-off-bg); color: var(--knob-off-ink);
+      display: grid; place-items: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      transform: translateX(0);
+      transition: transform 0.26s cubic-bezier(.22,1,.36,1), background-color 0.2s ease, color 0.2s ease;
+      position: relative; z-index: 2;
+    }
+    .rocker.on .knob {
+      transform: translateX(64px);
+      background: var(--knob-on-bg); color: var(--knob-on-ink);
+    }
+
+    /* Quick Action Bar Inside Hero (Mode + Exit Country Sheet Trigger) */
+    .quick-bar {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border);
+    }
+    .quick-pill {
+      min-height: 48px; min-width: 0; padding: 10px 12px; border-radius: var(--r-md);
+      border: 1px solid var(--border-ui); background: var(--subtle); color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left; overflow: hidden;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .quick-pill > div { min-width: 0; flex: 1; }
+    .quick-pill:active:not(:disabled) { transform: scale(0.98); background: var(--hover); }
+    .quick-pill:disabled { opacity: 0.5; cursor: not-allowed; }
+    .quick-pill small { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quick-pill strong { display: block; font-size: 0.84rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Standby Guarantees Grid */
+    .guarantees {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .g-item {
+      padding: 12px; border-radius: var(--r-md); border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .g-item strong { display: block; font-size: 0.82rem; }
+    .g-item span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    /* Handshake Telemetry Stage (LINKING) */
+    .beacon-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .rings { position: relative; width: 42px; height: 42px; display: grid; place-items: center; flex-shrink: 0; }
+    .ring {
+      position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--ink);
+      animation: ripple 1.5s cubic-bezier(.22,1,.36,1) infinite;
+    }
+    .ring:nth-child(2) { animation-delay: 0.55s; }
+    .core { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+
+    .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-bottom: 14px; }
+    .dot {
+      aspect-ratio: 1; max-width: 16px; border-radius: 50%;
+      border: 1.5px solid var(--border-ui); transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .dot.filled { background: var(--ink); border-color: var(--ink); }
+
+    .milestones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ms {
+      padding: 9px 11px; border-radius: var(--r-md); border: 1px solid var(--border);
+      background: var(--subtle); font-size: 0.74rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ms.done { border-color: var(--border-strong); color: var(--ink); background: var(--surface); }
+
+    /* Exit Identity & Shield Tile (CONNECTED) */
+    .ip-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ip-btn {
+      border: none; background: transparent; padding: 4px 6px; margin: -4px -6px;
+      border-radius: 10px; color: var(--ink); text-align: left; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .ip-btn:active { background: var(--subtle); }
+    .ip-val { font-size: clamp(1.25rem, 5.2vw, 1.65rem); font-weight: 600; letter-spacing: -0.02em; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 48px; padding: 10px 16px; border-radius: var(--r-pill);
+      border: 1px solid var(--border-ui); background: var(--surface); color: var(--ink);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      cursor: pointer; transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn.solid { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .shield-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    .shield-pill {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; min-width: 0;
+      padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--border);
+      background: var(--subtle); font-size: 0.74rem; font-weight: 600; color: var(--ink-2);
+    }
+    .s-ok { color: var(--ok); }
+    .s-warn { color: var(--accent); }
+
+    /* Interactive 3-Hop Circuit */
+    .hops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hop {
+      border: 1px solid var(--border); background: var(--subtle); border-radius: var(--r-md);
+      padding: 12px; text-align: left; color: var(--ink); cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+    .hop.static { cursor: default; }
+    .hop:not(.static):active { transform: scale(0.98); }
+    .hop.selected { border-color: var(--border-strong); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .hop-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .hop-cc { font-size: 1.3rem; margin-top: 6px; line-height: 1; }
+    .hop-sub { font-size: 0.78rem; color: var(--ink-2); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .hop-drawer {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--r-md);
+      border: 1px dashed var(--border-ui); background: var(--subtle);
+      font-size: 0.78rem; color: var(--ink-2); display: grid; gap: 4px;
+    }
+    .hop-drawer strong { color: var(--ink); }
+
+    /* Split Apps Tab (Natural Full-Page Scroll, Zero Double-Scroll) */
+    .info-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 16px; border-radius: var(--r-md); border: 1px dashed var(--border-ui);
+      background: var(--subtle); margin-bottom: 14px; font-size: 0.8rem; color: var(--ink-2);
+    }
+
+    .input {
+      width: 100%; min-height: 48px; padding: 10px 16px; border-radius: var(--r-pill);
+      border: 1px solid var(--border-ui); background: var(--subtle); color: var(--ink);
+      font-size: 0.88rem; margin-bottom: 12px;
+    }
+    .input::placeholder { color: var(--muted); }
+
+    .filter-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill);
+      border: 1px solid var(--border-ui); background: var(--surface); color: var(--ink-2);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.active { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
+
+    .app-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+    .app-row {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .app-row:active { transform: scale(0.99); }
+    .app-row.bypassed { border-color: var(--border-strong); box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .app-info { min-width: 0; flex: 1; }
+    .app-name { display: block; font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-pkg { display: block; font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .app-tag {
+      flex-shrink: 0; padding: 6px 11px; border-radius: var(--r-pill); font-size: 0.75rem; font-weight: 700;
+      border: 1px solid var(--border-ui); background: var(--subtle); color: var(--ink-2);
+    }
+    .app-row.bypassed .app-tag { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
+
+    /* Error Banner */
+    .err {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+      border-radius: var(--r-md); padding: 12px 14px; font-size: 0.8rem; margin-bottom: 14px;
+    }
+    .err-x {
+      border: none; background: transparent; color: var(--accent); width: 36px; height: 36px;
+      border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* Bottom Sheet (Exit Country Picker) */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex; align-items: flex-end; justify-content: center;
+      animation: morph-in 0.16s ease-out;
+    }
+    .sheet {
+      width: 100%; max-width: 680px;
+      background: var(--surface); border-top: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px calc(24px + var(--inset-bottom));
+      max-height: 75vh; overflow-y: auto;
+    }
+    .sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .country-opt {
+      min-height: 50px; padding: 10px 14px; border-radius: var(--r-md);
+      border: 1px solid var(--border-ui); background: var(--subtle); color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: left;
+    }
+    .country-opt.active { background: var(--inv-bg); color: var(--inv-ink); border-color: var(--inv-bg); }
+
+    /* Floating Bottom Dock with Smooth Sliding Pill */
+    .dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding-left: calc(14px + var(--inset-left));
+      padding-right: calc(14px + var(--inset-right));
+      bottom: calc(16px + var(--inset-bottom));
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.2s cubic-bezier(.22, 1, .36, 1), opacity 0.18s ease;
+    }
+    body.ime-open .dock-wrap {
+      transform: translateY(150%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dock {
+      pointer-events: auto;
+      position: relative; width: 100%; max-width: 520px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 4px; border-radius: var(--r-pill);
+      border: 1px solid var(--border-ui); background: var(--surface);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    .dock-slider {
+      position: absolute; top: 4px; left: 4px; bottom: 4px;
+      width: calc((100% - 8px) / 3); border-radius: var(--r-pill);
+      background: var(--inv-bg);
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    .dock button {
+      position: relative; z-index: 1; border: none; background: transparent;
+      color: var(--ink-2); min-height: 48px; border-radius: var(--r-pill);
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: color 0.2s ease;
+    }
+    .dock button.active { color: var(--inv-ink); }
+
+    .toast {
+      position: fixed; left: 16px; right: 16px;
+      bottom: calc(78px + var(--inset-bottom));
+      max-width: 440px; margin: 0 auto; text-align: center;
+      background: var(--inv-bg); color: var(--inv-ink); border-radius: var(--r-pill);
+      padding: 11px 18px; font-size: 0.8rem; font-weight: 600; z-index: 70;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Universal Responsive Breakpoints (320dp Samsung Zoom -> 360dp Galaxy S/A -> 720dp+ Foldables/Tablets) */
+    @media (max-width: 390px) {
+      body {
+        padding-left: calc(12px + var(--inset-left));
+        padding-right: calc(12px + var(--inset-right));
+      }
+      .tile { padding: 15px; border-radius: 18px; }
+      .state-title { font-size: clamp(1.26rem, 5.8vw, 1.65rem); }
+      .state-sub { font-size: 0.74rem; }
+      /* Compact integer rocker geometry: 118x60, 2px border, 4px pad, 48px knob -> 58px travel */
+      .rocker { width: 118px; height: 60px; padding: 4px; }
+      .knob { width: 48px; height: 48px; }
+      .rocker.on .knob { transform: translateX(58px); }
+      .rocker-lbl.l { left: 13px; }
+      .rocker-lbl.r { right: 12px; }
+      .dock button { font-size: 0.72rem; gap: 5px; }
+    }
+
+    @media (max-width: 330px) {
+      .hero-row { flex-direction: column; align-items: flex-start; }
+      .quick-bar, .guarantees, .shield-grid, .sheet-grid, .milestones { grid-template-columns: minmax(0, 1fr); }
+      .dock button svg { display: none; }
+    }
+
+    @media (min-width: 720px) {
+      .app-wrap { max-width: 820px; }
+      .guarantees, .hops, .shield-grid, .milestones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sheet { max-width: 760px; }
+      .sheet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.png" alt="" class="brand-logo" width="28" height="28" aria-hidden="true" />
+        <span class="brand-name dot-font">Virpn</span>
+        <span id="led" class="led"></span>
+      </div>
+      <div class="top-right">
+        <span id="verPill" class="ver-pill mono">v0.4.0</span>
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle light or dark mode"></button>
+      </div>
+    </header>
+
+    <div id="errBox" class="err mono hidden" role="alert">
+      <span id="errText"></span>
+      <button id="errDismiss" class="err-x" aria-label="Dismiss error">✕</button>
+    </div>
+
+    <!-- TAB 1: SHIELD -->
+    <main id="panel-shield" role="tabpanel" aria-labelledby="tab-shield">
+      <!-- Pinned Hero Control Tile (Never shifts across OFF / LINKING / CONNECTED) -->
+      <section id="masterTile" class="tile">
+        <div class="tile-head">
+          <span>01 / Master Switch</span>
+          <span id="uptime" class="mono">STANDBY</span>
+        </div>
+
+        <div class="hero-row">
+          <div class="hero-copy">
+            <h1 id="headline" class="state-title dot-font">EXPOSED</h1>
+            <p id="subline" class="state-sub mono">DIRECT NETWORK</p>
+          </div>
+          <button id="rocker" class="rocker" aria-pressed="false" aria-label="Toggle Virpn">
+            <span class="rocker-lbl l mono">ON</span>
+            <span class="rocker-lbl r mono">OFF</span>
+            <span class="knob">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="quick-bar">
+          <button id="modeQuickBtn" class="quick-pill" type="button">
+            <div>
+              <small class="mono">Mode</small>
+              <strong id="modeQuickVal">Full Onion</strong>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+          </button>
+
+          <button id="countryQuickBtn" class="quick-pill" type="button">
+            <div>
+              <small class="mono">Exit Region</small>
+              <strong id="countryQuickVal" class="mono">AUTO</strong>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE A (OFF): Clean Protection Summary -->
+      <section id="stageOff" class="tile morph-in">
+        <div class="tile-head">
+          <span>02 / Ready To Wrap</span>
+          <span class="mono">OFFLINE GEOIP</span>
+        </div>
+        <div class="guarantees">
+          <div class="g-item">
+            <strong>3-Hop Tor Onion</strong>
+            <span>Guard → Middle → Exit relays on-device.</span>
+          </div>
+          <div class="g-item">
+            <strong>Zero-Leak DNS</strong>
+            <span>Hostnames resolve inside Tor via mapdns.</span>
+          </div>
+          <div class="g-item">
+            <strong>5G IPv6 Shield</strong>
+            <span>Captures dual-stack IPv6 so carriers can&apos;t leak.</span>
+          </div>
+          <div class="g-item">
+            <strong>Quick Settings Tile</strong>
+            <span>Add Virpn to your swipe-down shade for 1-tap toggle.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE B (LINKING): Live Handshake Telemetry -->
+      <section id="stageLinking" class="tile morph-in hidden">
+        <div class="tile-head">
+          <span>02 / Tor Handshake</span>
+          <span id="pctLabel" class="mono">0%</span>
+        </div>
+        <div class="beacon-row">
+          <div class="rings" aria-hidden="true">
+            <span class="ring"></span><span class="ring"></span><span class="core"></span>
+          </div>
+          <div>
+            <div class="dot-font" style="font-size:1.05rem;">WRAPPING ONION</div>
+            <div class="state-sub mono">BUILDING 3-HOP CIRCUIT</div>
+          </div>
+        </div>
+        <div id="dots" class="dots" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        <div class="milestones mono">
+          <div id="ms1" class="ms">01 · TOR DAEMON</div>
+          <div id="ms2" class="ms">02 · CONSENSUS</div>
+          <div id="ms3" class="ms">03 · GUARD RELAY</div>
+          <div id="ms4" class="ms">04 · TUNNEL LIVE</div>
+        </div>
+      </section>
+
+      <!-- STAGE C (CONNECTED): Exit Identity + Interactive 3-Hop Circuit -->
+      <div id="stageOn" class="hidden">
+        <section class="tile morph-in">
+          <div class="tile-head">
+            <span>02 / Public Exit Identity</span>
+            <span id="torBadge" class="mono">VERIFYING...</span>
+          </div>
+
+          <div class="ip-row">
+            <div>
+              <button id="exitIpBtn" class="ip-btn" type="button" title="Tap to copy Exit IP">
+                <span id="exitIp" class="ip-val mono">VERIFYING...</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+              <div id="exitCountryLine" class="state-sub mono">3-HOP TOR EXIT</div>
+            </div>
+            <button id="rotateBtn" class="btn solid" type="button">
+              <svg id="rotateIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span id="rotateText">Rotate IP</span>
+            </button>
+          </div>
+
+          <div class="shield-grid mono">
+            <div class="shield-pill"><span>DNS · TOR</span><span class="s-ok">ON</span></div>
+            <div class="shield-pill"><span>TRAFFIC</span><span id="shieldTraffic" class="s-ok">LIVE</span></div>
+            <div class="shield-pill"><span>IPV6 · BLK</span><span id="shieldIpv6" class="s-ok">ON</span></div>
+            <div class="shield-pill"><span>SOURCE</span><span id="shieldSource" class="s-ok">TOR</span></div>
+          </div>
+        </section>
+
+        <section class="tile morph-in">
+          <div class="tile-head">
+            <span>03 / 3-Hop Onion Circuit</span>
+            <span id="circId" class="mono">#—</span>
+          </div>
+          <div id="hopsGrid" class="hops"></div>
+          <div id="hopDrawer" class="hop-drawer mono hidden"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: SPLIT APPS -->
+    <section id="panel-split" role="tabpanel" aria-labelledby="tab-split" class="hidden morph-in">
+      <div id="splitHintBanner" class="info-banner">
+        <span><strong>Why use Split?</strong> UPI, Banking, Video Calls, and Games often block Tor or need full speed. Tap any app below to send it <strong>DIRECT</strong> while browsers &amp; everything else stay hidden in 3-hop Tor.</span>
+      </div>
+
+      <section class="tile">
+        <div class="tile-head">
+          <span>Trusted App Exceptions</span>
+          <span id="bypassCount" class="mono">0 DIRECT</span>
+        </div>
+
+        <input id="appSearch" class="input" type="search" placeholder="Search apps (GPay, PhonePe, Banking, Calls)..." aria-label="Search installed apps" />
+
+        <div class="filter-row">
+          <button id="filterAll" class="chip active" type="button">All Apps</button>
+          <button id="filterBypass" class="chip" type="button">Bypassed Only</button>
+          <button id="filterPay" class="chip" type="button">UPI &amp; Banks</button>
+        </div>
+
+        <div id="appList" class="app-list">
+          <div class="state-sub mono">Loading installed apps...</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 3: PC HUB -->
+    <section id="panel-hub" role="tabpanel" aria-labelledby="tab-hub" class="hidden morph-in">
+      <section class="tile">
+        <div class="tile-head">
+          <span>Laptop Wi-Fi Hub · Tunnel Phone</span>
+          <span id="lanBadge" class="mono">ALL VERSIONS</span>
+        </div>
+        <p class="state-sub" style="margin-top:0;margin-bottom:14px;">
+          Route <strong>all apps &amp; browsers on this phone</strong> through your laptop&apos;s Virpn Wi-Fi Hub on the same Wi-Fi (works across all PC &amp; Mobile versions — zero manual proxy setup needed).
+        </p>
+        <input id="pcUrlInput" class="input mono" type="url" placeholder="Laptop IP e.g. 192.168.1.5" aria-label="Laptop Virpn IP address" />
+        <div id="pcHubStatus" class="hop-drawer mono hidden" style="margin-top:0;margin-bottom:12px;"></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;">
+          <button id="probePcBtn" class="btn" type="button" style="width:100%;">Check PC Hub</button>
+          <button id="connectPcBtn" class="btn solid" type="button" style="width:100%;">Connect via PC</button>
+        </div>
+        <button id="openPcBtn" class="btn" type="button" style="width:100%;">Open PC Dashboard in Browser</button>
+      </section>
+
+      <section class="tile">
+        <div class="tile-head">
+          <span>Background Stability (Samsung / OEM)</span>
+          <span id="batteryBadge" class="mono s-ok">UNRESTRICTED</span>
+        </div>
+        <p id="batteryHint" class="state-sub" style="margin-top:0;margin-bottom:14px;">
+          Allow unrestricted battery usage so Samsung Device Care, Xiaomi HyperOS, or Android Doze never drops your Tor tunnel in the background.
+        </p>
+        <button id="batteryBtn" class="btn" type="button" style="width:100%;">Open Battery Optimization Settings</button>
+      </section>
+
+      <section class="tile">
+        <div class="tile-head">
+          <span>Device Info</span>
+          <span class="mono">UNIVERSAL ANDROID</span>
+        </div>
+        <div id="deviceMeta" class="state-sub mono" style="margin:0;overflow-wrap:anywhere;">Detecting device...</div>
+      </section>
+    </section>
+  </div>
+
+  <!-- EXIT COUNTRY BOTTOM SHEET -->
+  <div id="countrySheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Select Exit Country">
+    <div class="sheet">
+      <div class="tile-head">
+        <span>Select Exit Country</span>
+        <button id="closeSheetBtn" class="err-x" style="color:var(--ink);" aria-label="Close">✕</button>
+      </div>
+      <div id="sheetGrid" class="sheet-grid"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SLIDING BOTTOM DOCK -->
+  <div class="dock-wrap">
+    <div class="dock" role="tablist" aria-label="Virpn navigation">
+      <span id="dockSlider" class="dock-slider" aria-hidden="true"></span>
+      <button id="tab-shield" role="tab" aria-selected="true" aria-controls="panel-shield" class="active" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Shield
+      </button>
+      <button id="tab-split" role="tab" aria-selected="false" aria-controls="panel-split" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+        Split
+      </button>
+      <button id="tab-hub" role="tab" aria-selected="false" aria-controls="panel-hub" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="2" x2="22" y1="21" y2="21"/></svg>
+        Hub
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast mono hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    const COUNTRIES = [
+      { code: "ANY", name: "Automatic (Fastest)" },
+      { code: "CH", name: "Switzerland" },
+      { code: "NL", name: "Netherlands" },
+      { code: "DE", name: "Germany" },
+      { code: "SE", name: "Sweden" },
+      { code: "IS", name: "Iceland" },
+      { code: "US", name: "United States" },
+      { code: "JP", name: "Japan" },
+    ];
+    const TABS = ["shield", "split", "hub"];
+
+    let state = {
+      state: "off", mode: "full_onion", tunnel_source: "local_tor", pc_hub_address: null,
+      bootstrap_progress: 0, uptime_seconds: 0,
+      rotating: false, exit_ip: null, exit_country_name: null, verified_tor: false,
+      exit_country: "ANY", circuit_id: null, hops: [], bypass_packages: [],
+      ipv6_blocked: false, lan_excluded: true, battery_unrestricted: true,
+      tx_bytes: 0, rx_bytes: 0, health_message: null,
+      device_name: "Android", android_version: "Android",
+      app_version: "0.4.0", last_error: null,
+    };
+    let activeTab = "shield";
+    let installedApps = [];
+    let appFilter = "all";
+    let selectedHopFp = null;
+    let localUptime = 0;
+    let uptimeTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+    const native = () => window.VirpnNative;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.add("hidden"), 2100);
+    }
+
+    function fmtBytes(b) {
+      const n = Number(b || 0);
+      if (n < 1024) return `${n}B`;
+      if (n < 1048576) return `${(n / 1024).toFixed(1)}K`;
+      if (n < 1073741824) return `${(n / 1048576).toFixed(1)}M`;
+      return `${(n / 1073741824).toFixed(2)}G`;
+    }
+
+    function fmtTime(s) {
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return [h, m, r].map((v) => String(v).padStart(2, "0")).join(":");
+    }
+
+    const SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    let themeTransitionTimer = null;
+
+    function commitTheme(t) {
+      const dark = t === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      localStorage.setItem("virpn-mobile-theme", dark ? "dark" : "light");
+      $("themeBtn").innerHTML = `<span class="theme-icon">${dark ? SUN_SVG : MOON_SVG}</span>`;
+      if (native()) native().setTheme(dark ? "dark" : "light");
+    }
+
+    function applyTheme(t, originEl) {
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!originEl || reducedMotion) {
+        commitTheme(t);
+        return;
+      }
+
+      if (typeof document.startViewTransition === "function") {
+        const rect = originEl.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y),
+        );
+        const vt = document.startViewTransition(() => commitTheme(t));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 420,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        }).catch(() => {});
+        return;
+      }
+
+      document.documentElement.classList.add("theme-transitioning");
+      commitTheme(t);
+      clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove("theme-transitioning");
+      }, 380);
+    }
+
+    // Native Android WindowInsets push (universal punch-hole / notch / nav-bar / IME immunity)
+    window.__onInsets = (top, bottom, left, right, imeOpen) => {
+      const root = document.documentElement.style;
+      root.setProperty("--inset-top", `${top}px`);
+      root.setProperty("--inset-bottom", `${bottom}px`);
+      root.setProperty("--inset-left", `${left}px`);
+      root.setProperty("--inset-right", `${right}px`);
+      document.body.classList.toggle("ime-open", !!imeOpen);
+    };
+
+    // Global JS resilience guard so unexpected OEM WebView errors never leave UI frozen
+    window.addEventListener("error", (ev) => {
+      if (ev && ev.message) showToast("UI recovered from transient error");
+    });
+    window.addEventListener("unhandledrejection", () => {
+      showToast("Operation interrupted — please try again");
+    });
+
+    // Native Android Back gesture / Back button handler
+    window.__onBackPressed = () => {
+      if (!$("countrySheet").classList.contains("hidden")) {
+        $("countrySheet").classList.add("hidden");
+        return true;
+      }
+      if (activeTab !== "shield") {
+        switchTab("shield");
+        return true;
+      }
+      return false;
+    };
+
+    function render() {
+      const isOn = state.state === "connected";
+      const isLinking = state.state === "connecting";
+      const isPcHub = state.tunnel_source === "pc_hub";
+      const bypassCount = (state.bypass_packages || []).length;
+
+      $("verPill").textContent = `v${state.app_version || "0.4.0"}`;
+      $("led").className = "led" + (isOn ? " on" : isLinking ? " linking" : "");
+      $("masterTile").className = "tile" + (isOn ? " live" : "");
+      $("headline").textContent = isOn ? "PROTECTED" : isLinking ? "LINKING" : "EXPOSED";
+      $("subline").textContent = isOn
+        ? (isPcHub ? `PC WI-FI HUB · ${state.pc_hub_address || "LAN"}` : "ON-DEVICE 3-HOP TOR TUNNEL")
+        : isLinking
+          ? (state.health_message ? state.health_message.toUpperCase() : `BOOTSTRAPPING · ${state.bootstrap_progress}%`)
+          : "DIRECT NETWORK";
+      $("uptime").textContent = isOn ? fmtTime(localUptime) : isLinking ? `${state.bootstrap_progress}%` : "STANDBY";
+
+      $("rocker").className = "rocker" + (isOn ? " on" : "");
+      $("rocker").disabled = isLinking;
+      $("rocker").setAttribute("aria-pressed", String(isOn));
+
+      $("modeQuickBtn").disabled = isLinking;
+      $("countryQuickBtn").disabled = isLinking || isPcHub;
+      $("modeQuickVal").textContent = state.mode === "split_onion"
+        ? `Split${bypassCount ? ` · ${bypassCount}` : ""}`
+        : "Full Onion";
+      $("countryQuickVal").textContent = isPcHub ? "PC HUB" : (state.exit_country === "ANY" ? "AUTO" : state.exit_country);
+
+      // Error banner
+      if (state.last_error) {
+        $("errText").textContent = state.last_error;
+        $("errBox").classList.remove("hidden");
+      } else {
+        $("errBox").classList.add("hidden");
+      }
+
+      // Dynamic Contextual Stage below Pinned Hero
+      $("stageOff").classList.toggle("hidden", isOn || isLinking);
+      $("stageLinking").classList.toggle("hidden", !isLinking);
+      $("stageOn").classList.toggle("hidden", !isOn);
+
+      if (isLinking) {
+        const p = state.bootstrap_progress || 0;
+        $("pctLabel").textContent = `${p}%`;
+        $("dots").setAttribute("aria-valuenow", String(p));
+        $("dots").innerHTML = Array.from({ length: 10 }, (_, i) =>
+          `<span class="dot ${p >= (i + 1) * 10 ? "filled" : ""}"></span>`
+        ).join("");
+        $("ms1").className = "ms" + (p >= 10 ? " done" : "");
+        $("ms2").className = "ms" + (p >= 40 ? " done" : "");
+        $("ms3").className = "ms" + (p >= 75 ? " done" : "");
+        $("ms4").className = "ms" + (p >= 95 ? " done" : "");
+      }
+
+      if (isOn) {
+        $("exitIp").textContent = state.exit_ip || "VERIFYING...";
+        $("torBadge").textContent = state.verified_tor ? "TOR VERIFIED" : "VERIFYING...";
+        $("exitCountryLine").textContent = isPcHub
+          ? `VIA LAPTOP HUB (${state.pc_hub_address || "LAN"})`
+          : (state.exit_country_name
+              ? `${state.exit_country_name.toUpperCase()} · EXIT NODE`
+              : "3-HOP TOR EXIT");
+
+        $("rotateBtn").disabled = !!state.rotating;
+        $("rotateIcon").classList.toggle("spin", !!state.rotating);
+        $("rotateText").textContent = state.rotating ? "Refreshing" : (isPcHub ? "Refresh IP" : "Rotate IP");
+
+        const totalTraffic = (state.tx_bytes || 0) + (state.rx_bytes || 0);
+        $("shieldTraffic").textContent = totalTraffic > 0
+          ? `↑${fmtBytes(state.tx_bytes)} ↓${fmtBytes(state.rx_bytes)}`
+          : "LIVE";
+        $("shieldIpv6").textContent = state.ipv6_blocked ? "ON" : "OFF";
+        $("shieldSource").textContent = isPcHub ? "PC HUB" : "ON-DEV";
+
+        $("circId").textContent = state.circuit_id ? `#${state.circuit_id}` : "#—";
+        renderHops();
+      }
+
+      // Split tab counts & status
+      $("bypassCount").textContent = `${bypassCount} DIRECT`;
+      renderApps();
+
+      // Hub device metadata & battery optimization status
+      const battOk = state.battery_unrestricted !== false;
+      $("batteryBadge").textContent = battOk ? "UNRESTRICTED" : "RESTRICTED";
+      $("batteryBadge").className = "mono " + (battOk ? "s-ok" : "s-warn");
+      $("batteryBtn").textContent = battOk ? "Battery Unrestricted · Manage" : "Allow Unrestricted Background";
+      $("batteryBtn").className = battOk ? "btn" : "btn solid";
+      $("lanBadge").textContent = isPcHub && isOn ? "PC HUB LIVE" : "ALL VERSIONS";
+      $("connectPcBtn").textContent = (isPcHub && isOn) ? "Disconnect Hub" : "Connect via PC";
+      $("deviceMeta").textContent = `${state.device_name || "Android"} · ${state.android_version || "Android"} · MTU 1500 · Virpn v${state.app_version || "0.4.0"}`;
+    }
+
+    function renderHops() {
+      const hops = state.hops || [];
+      if (!selectedHopFp || !hops.some((h) => h.fingerprint === selectedHopFp)) {
+        selectedHopFp = hops.length ? hops[hops.length - 1].fingerprint : null;
+      }
+
+      const localCard = `<div class="hop static">
+        <div class="hop-top"><span>00 · LOCAL</span></div>
+        <div class="hop-cc dot-font">YOU</div>
+        <div class="hop-sub">${esc(state.device_name || "Android")}</div>
+      </div>`;
+
+      const hopCards = hops.map((h, i) => {
+        const isSel = h.fingerprint === selectedHopFp;
+        const isExit = h.role === "exit";
+        return `<button type="button" class="hop ${isSel ? "selected" : ""}" data-fp="${esc(h.fingerprint)}" aria-pressed="${isSel}">
+          <div class="hop-top">
+            <span>0${i + 1} · ${esc(h.role)}</span>
+            ${isExit ? '<span class="led sm beacon"></span>' : ""}
+          </div>
+          <div class="hop-cc dot-font">${esc(h.country_code || "--")}</div>
+          <div class="hop-sub">${esc(h.country_name || h.nickname)}</div>
+        </button>`;
+      }).join("");
+
+      $("hopsGrid").innerHTML = localCard + hopCards;
+      $("hopsGrid").querySelectorAll("button.hop").forEach((btn) => {
+        btn.onclick = () => {
+          selectedHopFp = btn.dataset.fp;
+          renderHops();
+        };
+      });
+
+      const active = hops.find((h) => h.fingerprint === selectedHopFp);
+      const drawer = $("hopDrawer");
+      if (active) {
+        drawer.classList.remove("hidden");
+        drawer.innerHTML =
+          `<div><strong>${esc(active.role.toUpperCase())}</strong> · ${esc(active.nickname)}</div>` +
+          `<div>IP ${esc(active.ip)} · ${esc(active.country_name)} (${esc(active.country_code)})</div>` +
+          `<div>FP ${esc(active.fingerprint)}</div>`;
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    const PAY_KEYWORDS = /(pay|upi|bank|hdfc|icici|sbi|axis|kotak|bhim|cred|phonepe|gpay|paisa|wallet|zerodha|groww|razorpay)/i;
+
+    function renderApps() {
+      const q = ($("appSearch").value || "").trim().toLowerCase();
+      const bypassSet = new Set(state.bypass_packages || []);
+      const filtered = installedApps.filter((a) => {
+        if (appFilter === "bypass" && !bypassSet.has(a.pkg)) return false;
+        if (appFilter === "pay" && !PAY_KEYWORDS.test(`${a.label} ${a.pkg}`)) return false;
+        if (!q) return true;
+        return a.label.toLowerCase().includes(q) || a.pkg.toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        const msg = installedApps.length
+          ? (appFilter === "bypass" ? "No bypassed apps yet — tap any app in All Apps" : "No matching apps")
+          : "Loading installed apps...";
+        $("appList").innerHTML = `<div class="state-sub mono">${esc(msg)}</div>`;
+        return;
+      }
+      $("appList").innerHTML = filtered.map((a) => {
+        const on = bypassSet.has(a.pkg);
+        return `<button type="button" class="app-row ${on ? "bypassed" : ""}" data-pkg="${esc(a.pkg)}" aria-pressed="${on}">
+          <span class="app-info">
+            <span class="app-name">${esc(a.label)}</span>
+            <span class="app-pkg mono">${esc(a.pkg)}</span>
+          </span>
+          <span class="app-tag mono">${on ? "DIRECT" : "VIA TOR"}</span>
+        </button>`;
+      }).join("");
+      $("appList").querySelectorAll(".app-row").forEach((row) => {
+        row.onclick = () => {
+          if (native()) native().toggleBypassApp(row.dataset.pkg);
+        };
+      });
+    }
+
+    function openCountrySheet() {
+      $("sheetGrid").innerHTML = COUNTRIES.map((c) => {
+        const active = (state.exit_country || "ANY") === c.code;
+        return `<button type="button" class="country-opt ${active ? "active" : ""}" data-cc="${esc(c.code)}">
+          <span>${esc(c.name)}</span>
+          <span class="mono">${esc(c.code === "ANY" ? "AUTO" : c.code)}</span>
+        </button>`;
+      }).join("");
+      $("sheetGrid").querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          $("countrySheet").classList.add("hidden");
+          if (native()) native().setExitCountry(b.dataset.cc);
+          showToast(`Exit region set to ${b.dataset.cc === "ANY" ? "AUTO" : b.dataset.cc}`);
+        };
+      });
+      $("countrySheet").classList.remove("hidden");
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      const idx = TABS.indexOf(id);
+      $("dockSlider").style.transform = `translateX(${idx * 100}%)`;
+      TABS.forEach((t) => {
+        $(`panel-${t}`).classList.toggle("hidden", t !== id);
+        const btn = $(`tab-${t}`);
+        btn.classList.toggle("active", t === id);
+        btn.setAttribute("aria-selected", String(t === id));
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (id === "split" && installedApps.length === 0 && native()) {
+        native().loadInstalledApps();
+      }
+    }
+
+    window.__onVirpnState = (next) => {
+      state = next;
+      clearInterval(uptimeTimer);
+      if (state.state === "connected") {
+        localUptime = state.uptime_seconds || 0;
+        uptimeTimer = setInterval(() => {
+          localUptime += 1;
+          $("uptime").textContent = fmtTime(localUptime);
+        }, 1000);
+      } else {
+        localUptime = 0;
+      }
+      render();
+    };
+
+    window.__onInstalledApps = (apps) => {
+      installedApps = apps || [];
+      renderApps();
+    };
+
+    window.__onPcHubProbe = (res) => {
+      const box = $("pcHubStatus");
+      box.classList.remove("hidden");
+      $("probePcBtn").disabled = false;
+      $("probePcBtn").textContent = "Check PC Hub";
+      if (!res || (!res.api_reachable && !res.proxy_reachable)) {
+        box.innerHTML = `<div><strong>STATUS · UNREACHABLE</strong></div><div>${esc(res && (res.hint || res.error) || "Could not reach Laptop Virpn.")}</div>`;
+        return;
+      }
+      const proxyLabel = res.proxy_reachable ? "REACHABLE" : "BLOCKED / OFF";
+      const exitLine = res.exit_ip ? ` · EXIT ${esc(res.exit_ip)}` : "";
+      box.innerHTML =
+        `<div><strong>PC v${esc(res.pc_version || "?")}</strong> · ${esc(String(res.pc_state || "").toUpperCase())}${exitLine}</div>` +
+        `<div>PROXY ${esc(res.host)}:${esc(res.proxy_port)} · <strong>${proxyLabel}</strong></div>` +
+        `<div style="margin-top:4px;">${esc(res.hint || "")}</div>`;
+    };
+
+    // Event wiring
+    $("themeBtn").onclick = (e) => {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "light" ? "dark" : "light", e.currentTarget);
+    };
+    $("errDismiss").onclick = () => {
+      $("errBox").classList.add("hidden");
+      if (native()) native().clearError();
+    };
+    $("rocker").onclick = () => {
+      const nextOn = state.state !== "connected";
+      if (native()) native().toggle(nextOn, state.mode);
+    };
+    $("modeQuickBtn").onclick = () => {
+      const nextMode = state.mode === "full_onion" ? "split_onion" : "full_onion";
+      if (native()) native().setMode(nextMode);
+      showToast(nextMode === "split_onion" ? "Switched to Split mode" : "Switched to Full Onion");
+    };
+    $("countryQuickBtn").onclick = openCountrySheet;
+    $("closeSheetBtn").onclick = () => $("countrySheet").classList.add("hidden");
+    $("countrySheet").onclick = (e) => {
+      if (e.target === $("countrySheet")) $("countrySheet").classList.add("hidden");
+    };
+    $("rotateBtn").onclick = () => {
+      if (native()) native().rotateIp();
+      showToast(state.tunnel_source === "pc_hub" ? "Refreshing PC Hub exit IP..." : "Rotating 3-hop circuit...");
+    };
+    $("exitIpBtn").onclick = () => {
+      if (state.exit_ip && native()) {
+        native().copyText(state.exit_ip);
+        showToast(`Copied ${state.exit_ip}`);
+      }
+    };
+
+    function setAppFilterChip(kind) {
+      appFilter = kind;
+      $("filterAll").classList.toggle("active", kind === "all");
+      $("filterBypass").classList.toggle("active", kind === "bypass");
+      $("filterPay").classList.toggle("active", kind === "pay");
+      renderApps();
+    }
+    $("appSearch").oninput = renderApps;
+    $("filterAll").onclick = () => setAppFilterChip("all");
+    $("filterBypass").onclick = () => setAppFilterChip("bypass");
+    $("filterPay").onclick = () => setAppFilterChip("pay");
+
+    $("tab-shield").onclick = () => switchTab("shield");
+    $("tab-split").onclick = () => switchTab("split");
+    $("tab-hub").onclick = () => switchTab("hub");
+
+    $("batteryBtn").onclick = () => {
+      if (native() && native().openBatterySettings) {
+        native().openBatterySettings();
+      }
+    };
+
+    $("pcUrlInput").value = localStorage.getItem("virpn-pc-url") || "";
+    $("probePcBtn").onclick = () => {
+      const val = $("pcUrlInput").value.trim();
+      if (!val) { showToast("Enter your Laptop IP first"); return; }
+      localStorage.setItem("virpn-pc-url", val);
+      $("probePcBtn").disabled = true;
+      $("probePcBtn").textContent = "Checking...";
+      if (native() && native().probePcHub) native().probePcHub(val);
+    };
+    $("connectPcBtn").onclick = () => {
+      if (state.state === "connected" && state.tunnel_source === "pc_hub") {
+        if (native()) native().toggle(false, state.mode);
+        showToast("Disconnecting PC Hub tunnel...");
+        return;
+      }
+      const val = $("pcUrlInput").value.trim();
+      if (!val) { showToast("Enter your Laptop IP first"); return; }
+      localStorage.setItem("virpn-pc-url", val);
+      showToast("Linking to Laptop Wi-Fi Hub...");
+      if (native() && native().enablePcHubAndConnect) {
+        native().enablePcHubAndConnect(val);
+      }
+      switchTab("shield");
+    };
+    $("openPcBtn").onclick = () => {
+      const url = $("pcUrlInput").value.trim();
+      if (!url) {
+        showToast("Enter your Laptop IP first");
+        return;
+      }
+      const hasPort = /:\d+/.test(url.replace(/^https?:\/\//i, ""));
+      const normalized = /^https?:\/\//i.test(url)
+        ? url
+        : `http://${url}${hasPort ? "" : ":8787"}`;
+      localStorage.setItem("virpn-pc-url", url);
+      if (native()) {
+        const ok = native().openExternalUrl(normalized);
+        if (!ok) showToast("Could not open browser for URL");
+      }
+    };
+
+    // Boot
+    const savedTheme = (native() && native().getSavedTheme)
+      ? native().getSavedTheme()
+      : (localStorage.getItem("virpn-mobile-theme") || "light");
+    applyTheme(savedTheme);
+    if (native()) {
+      try {
+        window.__onVirpnState(JSON.parse(native().getState()));
+      } catch {}
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>

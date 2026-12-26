@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/circuitvisualizer.tsx","./src/components/leakshieldcard.tsx","./src/components/mobilecompanion.tsx","./src/components/modecontextpanel.tsx","./src/components/powerswitch.tsx","./src/components/rulespanel.tsx","./src/types/vpn.ts"],"version":"5.9.3"}

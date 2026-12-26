@@ -18,10 +18,11 @@ frontend/.vite/
 npm-debug.log*
 
 # Local Binaries, Build Outputs & Runtime State (distributed via GitHub Releases)
-engines/
-runtime/
-release/
-build/
+/engines/
+/runtime/
+/release/
+/build/
+*.tsbuildinfo
 *.spec
 *.exe
 *.zip

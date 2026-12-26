@@ -1,38 +1,33 @@
-<p align="center">
-  <img src="packaging/virpn-logo-master.png" alt="Virpn Logo" width="132" />
+<div align="center">
+
+<img src="packaging/virpn-logo-master.png" alt="Virpn Logo" width="136" />
+
+<h1>Virpn</h1>
+
+### The open onion privacy layer for your laptop and phone.
+
+Your devices talk to the internet every second. Virpn wraps them in a real 3-hop Tor onion circuit—on your Windows PC, on any Android phone, or shared together over your home Wi-Fi—with the entire stack running locally on your own hardware. A free, zero-server alternative to paid subscription VPNs.
+
+<br/>
+
+<p>
+  <a href="https://github.com/pingakshgaur/Virpn/releases/latest"><img src="https://img.shields.io/badge/release-v0.4.0-2F81F7?style=flat" alt="Release v0.4.0" /></a>
+  <img src="https://img.shields.io/badge/protocol-Link%20v1-2DA44E?style=flat" alt="Protocol Link v1" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2F81F7?style=flat" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/PRs-welcome-2F81F7?style=flat" alt="PRs Welcome" />
 </p>
 
-<h1 align="center">Virpn</h1>
-
-<p align="center">
-  <strong>Zero-Budget Personal Onion VPN for Windows &amp; Android</strong><br/>
-  Wrap your laptop and phone traffic in a real 3-hop Tor onion circuit — no servers, no subscriptions, no extra hardware.
-</p>
-
-<p align="center">
-  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-Setup-0.4.0.exe">
-    <img src="https://img.shields.io/badge/DOWNLOAD-WINDOWS%20(.EXE)-000000?style=for-the-badge&labelColor=555555&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D" alt="Download Windows Installer (.exe)" />
-  </a>
+<p>
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-Setup-0.4.0.exe"><img src="https://img.shields.io/badge/DOWNLOAD-WINDOWS-000000?style=for-the-badge&labelColor=555555&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D" alt="Download Windows Installer (.exe)" /></a>
   &nbsp;
-  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-v0.4.0-Fresh.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD-ANDROID%20(.APK)-000000?style=for-the-badge&labelColor=555555&logo=android&logoColor=white" alt="Download Android APK (Fresh v4)" />
-  </a>
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-v0.4.0-Fresh.apk"><img src="https://img.shields.io/badge/DOWNLOAD-ANDROID-000000?style=for-the-badge&labelColor=555555&logo=android&logoColor=white" alt="Download Android APK (Fresh v4)" /></a>
   &nbsp;
-  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-v0.4.0-Update.apk">
-    <img src="https://img.shields.io/badge/UPDATE-ANDROID%20(.APK)-D71921?style=for-the-badge&labelColor=555555&logo=android&logoColor=white" alt="Update Android APK (In-Place over v0.2/v0.3)" />
-  </a>
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-v0.4.0-Update.apk"><img src="https://img.shields.io/badge/UPDATE-ANDROID-000000?style=for-the-badge&labelColor=555555&logo=android&logoColor=white" alt="Update Android APK (In-Place)" /></a>
   &nbsp;
-  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-Portable-win64.zip">
-    <img src="https://img.shields.io/badge/PORTABLE-WINDOWS%20(.ZIP)-111113?style=for-the-badge&labelColor=555555&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D" alt="Download Windows Portable (.zip)" />
-  </a>
+  <a href="https://github.com/pingakshgaur/Virpn/releases/download/v0.4.0/Virpn-Portable-win64.zip"><img src="https://img.shields.io/badge/PORTABLE-WINDOWS-000000?style=for-the-badge&labelColor=555555&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D" alt="Download Windows Portable (.zip)" /></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Release-v0.4.0-111113?style=flat-square" alt="Release v0.4.0" />
-  <img src="https://img.shields.io/badge/Android-API%2029--35-111113?style=flat-square" alt="Android API 29-35" />
-  <img src="https://img.shields.io/badge/Protocol-Virpn%20Link%20v1-111113?style=flat-square" alt="Virpn Link v1" />
-  <img src="https://img.shields.io/badge/Cost-%240%20Open%20Source-0D7A50?style=flat-square" alt="$0 Open Source" />
-</p>
+</div>
 
 ---
 
